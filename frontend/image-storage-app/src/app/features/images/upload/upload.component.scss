@@ -1,0 +1,120 @@
+.upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Drop zone ─────────────────────────────────────────────
+.drop-zone {
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+
+  &:hover,
+  &.drag-over {
+    border-color: #1976d2;
+    background: #e3f2fd;
+  }
+
+  &.has-preview {
+    padding: 0;
+    border-style: solid;
+  }
+
+  &:hover .preview-overlay {
+    opacity: 1;
+  }
+}
+
+.preview-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.upload-icon {
+  font-size: 48px;
+  height: 48px;
+  width: 48px;
+  color: #9e9e9e;
+}
+
+.drop-text {
+  margin: 8px 0 4px;
+  font-size: 16px;
+}
+
+.drop-hint {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+}
+
+// ── Feedback ──────────────────────────────────────────────
+.error-msg {
+  color: #d32f2f;
+  font-size: 13px;
+  margin: 0;
+}
+
+// ── Form ──────────────────────────────────────────────────
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #444;
+  margin: 0;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.visibility-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #666;
+}
+
+.progress-label {
+  text-align: center;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}

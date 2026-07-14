@@ -1,0 +1,29 @@
+# ── .NET ─────────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+
+# Secrets — never commit real credentials
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+
+# Keep the template so devs know what fields are needed
+!**/appsettings.example.json
+
+# ── Angular ───────────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+*.js.map
+
+# Environment files with real keys
+**/environment.prod.ts
+
+# ── General ───────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.env

@@ -1,0 +1,90 @@
+<mat-dialog-content class="dialog-content">
+
+  <!-- Image preview -->
+  <div class="img-preview-wrap">
+    <img
+      [src]="displayUrl() || 'assets/placeholder.png'"
+      [alt]="image.originalName"
+      class="full-img"
+    />
+  </div>
+
+  <!-- Metadata rows -->
+  <div class="meta-section">
+    <div class="meta-row">
+      <span class="label">File name</span>
+      <span>{{ image.originalName }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="label">Size</span>
+      <span>{{ imageService.formatFileSize(image.fileSize) }}</span>
+    </div>
+    @if (image.width && image.height) {
+      <div class="meta-row">
+        <span class="label">Dimensions</span>
+        <span>{{ image.width }} × {{ image.height }} px</span>
+      </div>
+    }
+    <div class="meta-row">
+      <span class="label">MIME type</span>
+      <span>{{ image.mimeType }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="label">Uploaded by</span>
+      <span>{{ image.uploaderName || image.uploaderId }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="label">Uploaded on</span>
+      <span>{{ image.createdAt | date:'medium' }}</span>
+    </div>
+    <div class="meta-row">
+      <span class="label">Storage path</span>
+      <span class="mono">{{ image.storagePath }}</span>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Edit form -->
+  <form [formGroup]="editForm" class="edit-form" (ngSubmit)="save()">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="2"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tags (comma-separated)</mat-label>
+      <input matInput formControlName="tagsInput" />
+    </mat-form-field>
+
+    <mat-slide-toggle formControlName="isPublic" color="primary">
+      {{ editForm.value.isPublic ? 'Public' : 'Private' }}
+    </mat-slide-toggle>
+
+    <div class="edit-actions">
+      <button mat-stroked-button color="warn" type="button" (click)="deleteImage()">
+        <mat-icon>delete</mat-icon> Delete
+      </button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save Changes' }}
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Copy URL -->
+  @if (displayUrl()) {
+    <div class="url-row">
+      <span class="url-text" [matTooltip]="displayUrl()!">{{ displayUrl() }}</span>
+      <button mat-icon-button (click)="copyUrl()" aria-label="Copy URL" matTooltip="Copy URL">
+        <mat-icon>content_copy</mat-icon>
+      </button>
+    </div>
+  }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

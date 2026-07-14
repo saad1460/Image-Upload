@@ -1,0 +1,81 @@
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+}
+
+// ── Preview ───────────────────────────────────────────────
+.img-preview-wrap {
+  text-align: center;
+  background: #f5f5f5;
+  border-radius: 8px 8px 0 0;
+}
+
+.full-img {
+  max-width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+// ── Metadata ──────────────────────────────────────────────
+.meta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.label {
+  min-width: 120px;
+  color: #666;
+  font-weight: 500;
+}
+
+.mono {
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+// ── Edit form ─────────────────────────────────────────────
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+// ── URL row ───────────────────────────────────────────────
+.url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.url-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #444;
+}

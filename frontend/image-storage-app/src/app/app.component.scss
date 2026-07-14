@@ -1,0 +1,19 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-icon {
+  margin-right: 8px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-content {
+  min-height: calc(100vh - 64px);
+}

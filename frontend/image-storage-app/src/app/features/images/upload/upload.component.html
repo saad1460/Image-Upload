@@ -1,0 +1,104 @@
+<div class="upload-container">
+
+  <!-- Drop zone -->
+  <div
+    class="drop-zone"
+    [class.drag-over]="isDragging()"
+    [class.has-preview]="previewUrl()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="isDragging.set(false)"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()"
+    role="button"
+    tabindex="0"
+    aria-label="Click or drag to select an image"
+    (keydown.enter)="fileInput.click()">
+
+    @if (previewUrl()) {
+      <img [src]="previewUrl()!" class="preview-img" alt="Preview" />
+      <div class="preview-overlay">
+        <mat-icon>edit</mat-icon>
+        <span>Change</span>
+      </div>
+    } @else {
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <p class="drop-text">Drag & drop or click to select</p>
+      <p class="drop-hint">JPEG · PNG · WebP · GIF · SVG &nbsp;|&nbsp; Max {{ maxSizeMb }} MB</p>
+    }
+  </div>
+
+  <input
+    #fileInput
+    type="file"
+    accept="image/*"
+    hidden
+    (change)="onFileSelected($event)"
+  />
+
+  <!-- Validation error -->
+  @if (validationError()) {
+    <p class="error-msg" role="alert">{{ validationError() }}</p>
+  }
+
+  <!-- Metadata form — shown after file selection -->
+  @if (selectedFile()) {
+    <form [formGroup]="form" (ngSubmit)="upload()">
+
+      <p class="file-info">
+        <mat-icon>insert_drive_file</mat-icon>
+        {{ selectedFile()!.name }} &nbsp;·&nbsp; {{ imageService.formatFileSize(selectedFile()!.size) }}
+      </p>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Your name (uploader)</mat-label>
+        <input matInput formControlName="uploaderName" placeholder="e.g. Alice" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description (optional)</mat-label>
+        <textarea matInput formControlName="description" rows="2"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tags (comma-separated)</mat-label>
+        <input matInput formControlName="tagsInput" placeholder="nature, travel" />
+      </mat-form-field>
+
+      <div class="visibility-row">
+        <mat-slide-toggle formControlName="isPublic" color="primary">
+          {{ form.value.isPublic ? 'Public' : 'Private' }}
+        </mat-slide-toggle>
+        <span class="hint">
+          {{ form.value.isPublic
+            ? 'Anyone can view this image'
+            : 'Only accessible via signed URL' }}
+        </span>
+      </div>
+
+      @if (uploadProgress() !== null) {
+        <mat-progress-bar
+          mode="determinate"
+          [value]="uploadProgress()!"
+          aria-label="Upload progress">
+        </mat-progress-bar>
+        <p class="progress-label">{{ uploadProgress() }}%</p>
+      }
+
+      <div class="form-actions">
+        <button mat-stroked-button type="button" (click)="reset()" [disabled]="uploading()">
+          Cancel
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="uploading() || !!validationError()">
+          <mat-icon>{{ uploading() ? 'hourglass_top' : 'upload' }}</mat-icon>
+          {{ uploading() ? 'Uploading…' : 'Upload' }}
+        </button>
+      </div>
+
+    </form>
+  }
+
+</div>
